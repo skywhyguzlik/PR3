@@ -1,0 +1,9 @@
+**
+!src/
+!src/ClothingStore.Api/
+!src/ClothingStore.Api/**
+**/bin
+**/obj
+**/.vs
+**/*.user
+**/.env
