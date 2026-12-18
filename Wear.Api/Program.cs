@@ -36,7 +36,7 @@ app.MapPost("/register", async (Registration r, Shop db, IPasswordHasher<Custome
     { return Results.Conflict("Логин занят"); }
     return Results.Created($"/customers/{c.Id}/orders",new {c.Id,c.Login,c.Role});
 });
-app.MapPost("/login", async (Login r, Shop db, IPasswordHasher<Customer> hash) => {
+app.MapPost("/login", async (Credentials r, Shop db, IPasswordHasher<Customer> hash) => {
     var c=await db.Customers.SingleOrDefaultAsync(x=>x.Login==r.Login);
     if (c==null || r.Password==null || hash.VerifyHashedPassword(c,c.PasswordHash,r.Password)==PasswordVerificationResult.Failed)
         return Results.Unauthorized();
@@ -49,7 +49,9 @@ app.MapGet("/products", async (Shop db,string? search) =>
     await db.Products.Where(p=>search==null || p.Name.Contains(search)).OrderBy(p=>p.Id)
         .Select(p=>new {p.Id,p.Name,p.Description,p.Type,p.Price,p.Purchases,p.OnSale,
             Sizes=p.Sizes.OrderBy(s=>s.Number).Select(s=>new {s.Id,s.Letter,s.Number,s.Stock})}).ToListAsync());
+app.MapOrders();
 app.Run();
 
 record Registration(string Login,string Password,string Phone,string Address);
-record Login(string Login,string Password);
+record Credentials(string Login,string Password);
+
