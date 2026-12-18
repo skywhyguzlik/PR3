@@ -1,0 +1,152 @@
+Running your collection...
+postman
+
+ПР №3 • Магазин одежды
+
+Root Каталог
+
+  GET http://localhost:5283/products [200 OK, 1.25 KB, 57 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Поиск по части названия
+
+  GET http://localhost:5283/products?search=болк [200 OK, 916 B, 26 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Регистрация покупателя
+
+  POST http://localhost:5283/register [201 Created, 239 B, 82 ms]
+  Pass  HTTP 201
+  Pass  Проверка данных
+
+Root Повторная регистрация
+
+  POST http://localhost:5283/register [409 Conflict, 177 B, 6 ms]
+  Pass  HTTP 409
+
+Root Неверный пароль
+
+  POST http://localhost:5283/login [401 Unauthorized, 102 B, 81 ms]
+  Pass  HTTP 401
+
+Root Вход покупателя
+
+  POST http://localhost:5283/login [200 OK, 1.14 KB, 59 ms]
+  Pass  HTTP 200
+
+Root Вход менеджера
+
+  POST http://localhost:5283/login [200 OK, 1.14 KB, 53 ms]
+  Pass  HTTP 200
+
+Root Заказ без входа
+
+  POST http://localhost:5283/orders [401 Unauthorized, 128 B, 12 ms]
+  Pass  HTTP 401
+
+Root Чужие заказы
+
+  GET http://localhost:5283/customers/1/orders [403 Forbidden, 99 B, 19 ms]
+  Pass  HTTP 403
+
+Root Запрет изменения остатка
+
+  PUT http://localhost:5283/variants/1/stock [403 Forbidden, 99 B, 4 ms]
+  Pass  HTTP 403
+
+Root Установка остатка
+
+  PUT http://localhost:5283/variants/1/stock [200 OK, 167 B, 18 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Снятие с продажи
+
+  PUT http://localhost:5283/products/1/withdraw [200 OK, 171 B, 16 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Заказ снятого товара
+
+  POST http://localhost:5283/orders [409 Conflict, 234 B, 25 ms]
+  Pass  HTTP 409
+
+Root Возврат в продажу
+
+  PUT http://localhost:5283/products/1/restore [200 OK, 170 B, 7 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Недостаточный остаток
+
+  POST http://localhost:5283/orders [409 Conflict, 234 B, 4 ms]
+  Pass  HTTP 409
+
+Root Оформление заказа
+
+  POST http://localhost:5283/orders [201 Created, 284 B, 48 ms]
+  Pass  HTTP 201
+  Pass  Проверка данных
+
+Root Списание двух единиц
+
+  GET http://localhost:5283/products [200 OK, 1.25 KB, 3 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Заказы по статусу
+
+  GET http://localhost:5283/orders?status=New [200 OK, 373 B, 52 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Заказы покупателя
+
+  GET http://localhost:5283/customers/2/orders [200 OK, 373 B, 22 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Запрет изменения статуса
+
+  PATCH http://localhost:5283/orders/1/status [403 Forbidden, 99 B, 2 ms]
+  Pass  HTTP 403
+
+Root Обработка заказа
+
+  PATCH http://localhost:5283/orders/1/status [200 OK, 178 B, 35 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Отмена заказа
+
+  PATCH http://localhost:5283/orders/1/status [200 OK, 177 B, 8 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+Root Возврат остатка
+
+  GET http://localhost:5283/products [200 OK, 1.25 KB, 4 ms]
+  Pass  HTTP 200
+  Pass  Проверка данных
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                 23 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                 23 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                 36 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 2.6 s                                         |
+---------------------------------------------------------------------
+| total data received: 6.96 KB (approx)                             |
+---------------------------------------------------------------------
+| average response time: 27 ms [min: 2 ms, max: 82 ms, s.d.: 24 ms] |
+---------------------------------------------------------------------
