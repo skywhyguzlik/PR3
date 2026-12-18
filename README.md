@@ -1,35 +1,30 @@
-# Магазин одежды · Практическая работа № 3
+# Clothing Store API — ПР №3
 
-Индивидуальная работа. API на ASP.NET Core 9 с Entity Framework Core и SQL Server 2022.
+## Структура
 
-Откройте ClothingStore.sln в Visual Studio 2022 и запустите профиль Wear.Api. Из корня проекта можно выполнить `dotnet run --project src/ClothingStore.Api`. При первом запуске приложение создаёт базу WearPR3 на .\SQLEXPRESS с авторизацией Windows, три товара и по четыре размера. Другой экземпляр задаётся через ConnectionStrings__Shop. Для просмотра данных в SSMS предусмотрен Check.sql.
+```
+src/ClothingStore.Api/
+├── Models/      Customer, Product, Variant, Order, OrderLine, Stage
+├── Data/        AppDbContext, DbSeeder (начальные данные), Migrations
+├── Services/    PasswordService (ASP.NET Core Identity), TokenService (Bearer)
+├── Endpoints/   AuthEndpoints, ClothesEndpoints, OrdersEndpoints
+└── Program.cs
+```
 
-## Проверка в Postman
+## Запросы
 
-Импортируйте Wear.postman_collection.json и запустите коллекцию целиком через Run. Адрес локального API — http://localhost:5283. Коллекция создаёт покупателя, сохраняет токены обеих ролей и проверяет заказ от оформления до отмены. Прогон меняет данные демонстрационной базы. Результаты сохранены в Postman-results.txt.
+| Метод | URL | Доступ |
+|---|---|---|
+| POST | /register | все |
+| POST | /login | все |
+| GET | /products | все |
+| GET | /products?search=футб | все |
+| POST | /orders | авторизованный |
+| GET | /orders?status=New | покупатель видит свои, менеджер — все |
+| GET | /customers/{id}/orders | владелец или менеджер |
+| PATCH | /orders/{id}/status | менеджер |
+| PUT | /variants/{id}/stock | менеджер |
+| PUT | /products/{id}/withdraw | менеджер |
+| PUT | /products/{id}/restore | менеджер |
 
-Профиль разработки создаёт локальную учётную запись manager с учебным паролем Demo-Wear-123! при первом запуске. Для внешнего сервера используйте отдельную базу и собственное значение ManagerPassword при инициализации.
-
-## Права доступа
-
-- Всем доступны регистрация, вход, каталог и поиск по части названия.
-- Покупатель оформляет заказ и видит свои заказы по статусу или идентификатору покупателя.
-- Менеджер видит заказы всех покупателей, меняет статус, корректирует остаток размера, снимает товар с продажи и возвращает его в продажу.
-
-При оформлении сервер сохраняет цену каждой позиции и уменьшает остаток. При отмене он возвращает товар на склад. Версии строк защищают от конфликтующих изменений.
-
-## Структура проекта
-
-В src/ClothingStore.Api находятся модели (Models), контекст, миграции и начальные данные (Data), обработчики запросов (Endpoints) и службы авторизации (Services). При запуске EF Core применяет миграции автоматически. Для новой установки укажите пустую базу SQL Server или имя новой базы.
-
-## Docker
-
-Сборка из корня репозитория
-
-    docker build -t clothing-store-api .
-
-Для запуска задайте в окружении ConnectionStrings__Shop со строкой подключения к доступному по TCP серверу SQL Server и ManagerPassword с паролем первого менеджера. SQL Server работает отдельно от контейнера. В Linux-контейнере используйте сетевой адрес и порт сервера вместо локального экземпляра Windows.
-
-    docker run --rm -p 127.0.0.1:5283:8080 -e ConnectionStrings__Shop -e ManagerPassword clothing-store-api
-
-Для проверки в Postman укажите пароль тестового менеджера в переменной managerPassword коллекции.
+Статусы заказа — `New`, `Processing`, `Shipped`, `Delivered`, `Cancelled`.
