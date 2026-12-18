@@ -19,6 +19,7 @@ public class Product
     public required string Description { get; set; }
     public required string Type { get; set; }
     [Precision(12,2)] public decimal Price { get; set; }
+    [Timestamp] public byte[] Version { get; set; } = [];
     public long Purchases { get; set; }
     public bool OnSale { get; set; } = true;
     public List<Variant> Sizes { get; set; } = [];
@@ -31,6 +32,7 @@ public class Variant
     public Product Product { get; set; } = null!;
     [MaxLength(5)] public required string Letter { get; set; }
     public int Number { get; set; }
+    [Timestamp] public byte[] Version { get; set; } = [];
     public int Stock { get; set; }
 }
 
@@ -40,6 +42,7 @@ public class Order
 {
     public int Id { get; set; }
     public DateTimeOffset Created { get; set; } = DateTimeOffset.UtcNow;
+    [Timestamp] public byte[] Version { get; set; } = [];
     public Stage Status { get; set; }
     public int CustomerId { get; set; }
     public Customer Customer { get; set; } = null!;
